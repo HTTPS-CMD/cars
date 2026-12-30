@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CARS — Car Service, Parts &amp; Workshops Platform</title>
+  <meta name="description" content="CARS is a bilingual car service platform: find workshops, book appointments, buy spare parts from verified suppliers and keep your vehicle's service history.">
+  <meta name="keywords" content="car service, car workshop, auto parts, spare parts marketplace, vehicle maintenance, appointment booking, Django, Next.js, Iran">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <meta property="og:title" content="CARS — Car Service & Parts Platform">
+  <meta property="og:description" content="Workshops, spare parts and service history in one place.">
+  <meta property="og:type" content="website">
+  <style>
+    :root { --bg:#0b1220; --card:#111a2e; --text:#e2e8f0; --muted:#94a3b8; --accent:#60a5fa; --accent2:#fb923c; --line:#1e293b; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    a { color:var(--accent); text-decoration:none; }
+    .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
+    header { padding:56px 0 24px; text-align:center; }
+    header img { width:96px; height:96px; }
+    h1 { font-size:clamp(2rem,5vw,3.2rem); margin:14px 0 8px; letter-spacing:-.02em; }
+    h1 span { background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .lead { color:var(--muted); font-size:1.15rem; max-width:680px; margin:0 auto 26px; }
+    .cta { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+    .btn { padding:11px 20px; border-radius:10px; font-weight:600; border:1px solid var(--line); }
+    .btn.primary { background:var(--accent); color:#0b1220; border-color:transparent; }
+    .badges { margin-top:20px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap; font-size:.8rem; }
+    .badges span { border:1px solid var(--line); border-radius:999px; padding:4px 12px; color:var(--muted); }
+    section { margin:44px 0; }
+    h2 { font-size:1.5rem; margin-bottom:14px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; }
+    .card h3 { margin:0 0 6px; font-size:1.02rem; }
+    .card p { margin:0; color:var(--muted); font-size:.93rem; }
+    .flow { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; overflow-x:auto; }
+    footer { border-top:1px solid var(--line); color:var(--muted); text-align:center; padding:26px 0 40px; font-size:.9rem; }
+    @media (prefers-reduced-motion: no-preference) { .card { transition: transform .2s ease, border-color .2s ease; } .card:hover { transform: translateY(-3px); border-color: var(--accent); } }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <img src="logo.svg" alt="CARS logo">
+    <h1>Car care, <span>made simple.</span></h1>
+    <p class="lead">One platform for vehicle owners, workshops, and parts suppliers: book a service, buy genuine parts, and keep every maintenance record in one place.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/">View source</a>
+      <a class="btn" href="#features">Explore features</a>
+    </div>
+    <div class="badges">
+      <span>Django 5.2</span><span>Next.js 15</span><span>React 19</span><span>PostgreSQL</span><span>Redis</span><span>Docker</span><span>RTL &amp; dark mode</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="features">
+      <h2>Four panels, one platform</h2>
+      <div class="grid">
+        <div class="card"><h3>🚗 Customers</h3><p>Track your vehicles, get service reminders by mileage and date, book appointments and keep warranties.</p></div>
+        <div class="card"><h3>🔧 Workshops</h3><p>Manage bookings, repair orders, technicians and customer history from one dashboard.</p></div>
+        <div class="card"><h3>📦 Suppliers</h3><p>List spare parts, match them to vehicles, and handle quotes and orders.</p></div>
+        <div class="card"><h3>🛡️ Admin</h3><p>Users, roles, payments, integrations (SMS, payment, maps, VIN) and an audit trail.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>How a service request flows</h2>
+      <div class="flow">
+        <svg viewBox="0 0 920 170" width="100%" role="img" aria-label="Customer books, workshop repairs, supplier provides parts, payment, and history saved">
+          <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#60a5fa"/></marker></defs>
+          <g font-family="system-ui, sans-serif" font-size="14" fill="#e2e8f0" text-anchor="middle">
+            <rect x="10"  y="50" width="150" height="66" rx="12" fill="#1e3a8a"/><text x="85"  y="88">Customer books</text>
+            <rect x="200" y="50" width="150" height="66" rx="12" fill="#1e3a8a"/><text x="275" y="88">Workshop accepts</text>
+            <rect x="390" y="50" width="150" height="66" rx="12" fill="#1e3a8a"/><text x="465" y="88">Parts requested</text>
+            <rect x="580" y="50" width="150" height="66" rx="12" fill="#1e3a8a"/><text x="655" y="88">Repair &amp; payment</text>
+            <rect x="760" y="50" width="150" height="66" rx="12" fill="#c2410c"/><text x="835" y="88">History saved</text>
+          </g>
+          <g stroke="#60a5fa" stroke-width="2" fill="none" marker-end="url(#a)">
+            <path d="M160 83H200"/><path d="M350 83H390"/><path d="M540 83H580"/><path d="M730 83H760"/>
+          </g>
+          <text x="465" y="150" font-family="system-ui, sans-serif" font-size="12" fill="#94a3b8" text-anchor="middle">Suppliers quote parts · Admin audits every step</text>
+        </svg>
+      </div>
+    </section>
+
+    <section>
+      <h2>Built with</h2>
+      <div class="grid">
+        <div class="card"><h3>Backend</h3><p>Django 5.2, Django REST Framework, Celery, Channels, PostgreSQL, Redis.</p></div>
+        <div class="card"><h3>Frontend</h3><p>Next.js 15 App Router, React 19, Tailwind CSS, TanStack Query, Radix UI.</p></div>
+        <div class="card"><h3>Operations</h3><p>Docker Compose, Nginx, automated smoke tests and backups.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© CARS. This page is a static overview; the full application runs on its own server.</div>
+  </footer>
+</body>
+</html>
