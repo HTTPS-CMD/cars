@@ -10,7 +10,7 @@
 
 <p align="center">
   <b>A bilingual car-care platform: workshops, spare parts, and service history in one place.</b><br>
-  <a href="https://OWNER.github.io/cars/">🌐 Live overview</a> ·
+  <a href="https://HTTPS-CMD.github.io/cars/">🌐 Live overview</a> ·
   <a href="docs/architecture.md">Architecture</a> ·
   <a href="docs/api.md">API</a> ·
   <a href="docs/operations.md">Operations</a> ·
@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/OWNER/cars/actions/workflows/pages.yml"><img alt="Pages" src="https://github.com/OWNER/cars/actions/workflows/pages.yml/badge.svg"></a>
+  <a href="https://github.com/HTTPS-CMD/cars/actions/workflows/pages.yml"><img alt="Pages" src="https://github.com/HTTPS-CMD/cars/actions/workflows/pages.yml/badge.svg"></a>
   <img alt="Django" src="https://img.shields.io/badge/Django-5.2-092E20?logo=django&logoColor=white">
   <img alt="DRF" src="https://img.shields.io/badge/DRF-REST-A30000">
   <img alt="Next.js" src="https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs&logoColor=white">
