@@ -1,0 +1,24 @@
+.env
+backend/.venv/
+backend/staticfiles/
+backend/media/
+__pycache__/
+*.pyc
+frontend/node_modules/
+frontend/.next/
+.npm-install.log
+
+# secrets and data that must never be committed
+.env
+.env.*
+!.env.example
+frontend/.env.local
+*.dump
+backups/
+*.tgz
+
+# macOS / local tooling
+.DS_Store
+.claude/
+*.log
+frontend/tsconfig.tsbuildinfo
