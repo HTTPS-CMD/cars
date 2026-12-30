@@ -1,52 +1,136 @@
-# CARS — پلتفرم یکپارچه خدمات خودرو و بازار قطعات یدکی
+<p align="center">
+  <img src="assets/cover.svg" alt="CARS — car service, parts and workshops platform" width="100%">
+</p>
 
-وب‌اپلیکیشن RTL فارسی با چهار پنل: **مشتری، تعمیرگاه (مکانیک)، تأمین‌کننده و مدیریت**، به‌همراه وب‌سایت عمومی.
+<p align="center">
+  <img src="assets/logo.svg" alt="CARS logo" width="96">
+</p>
 
-| لایه | فناوری |
-|---|---|
-| بک‌اند | Django 5.2، DRF، Celery، Channels (WebSocket)، PostgreSQL، Redis |
-| فرانت‌اند | Next.js 15 (App Router)، React 19، Tailwind، TanStack Query، Radix UI |
-| استقرار | Docker Compose + Nginx |
+<h1 align="center">CARS</h1>
 
-## اجرای محلی
+<p align="center">
+  <b>A bilingual car-care platform: workshops, spare parts, and service history in one place.</b><br>
+  <a href="https://OWNER.github.io/cars/">🌐 Live overview</a> ·
+  <a href="docs/architecture.md">Architecture</a> ·
+  <a href="docs/api.md">API</a> ·
+  <a href="docs/operations.md">Operations</a> ·
+  <a href="SECURITY.md">Security</a>
+</p>
 
-پیش‌نیاز: PostgreSQL و Redis محلی، Python 3.12+، Node 22+.
+<p align="center">
+  <a href="https://github.com/OWNER/cars/actions/workflows/pages.yml"><img alt="Pages" src="https://github.com/OWNER/cars/actions/workflows/pages.yml/badge.svg"></a>
+  <img alt="Django" src="https://img.shields.io/badge/Django-5.2-092E20?logo=django&logoColor=white">
+  <img alt="DRF" src="https://img.shields.io/badge/DRF-REST-A30000">
+  <img alt="Next.js" src="https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs&logoColor=white">
+  <img alt="React" src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=000">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white">
+  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white">
+  <img alt="Redis" src="https://img.shields.io/badge/Redis-cache-DC382D?logo=redis&logoColor=white">
+  <img alt="Docker" src="https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white">
+  <img alt="Tailwind" src="https://img.shields.io/badge/Tailwind-3-06B6D4?logo=tailwindcss&logoColor=white">
+  <img alt="RTL" src="https://img.shields.io/badge/RTL-Persian%20%2F%20Farsi-orange">
+  <img alt="Dark mode" src="https://img.shields.io/badge/theme-light%20%2F%20dark-111827">
+</p>
+
+---
+
+## ✨ What it does
+
+CARS connects the three sides of car maintenance on one platform:
+
+| Panel | For | Highlights |
+|---|---|---|
+| 🚗 **Customer** | Vehicle owners | Service reminders by mileage and date, appointments, warranties, digital service history |
+| 🔧 **Workshop** | Mechanics & garages | Bookings, repair orders, technicians, customer history, reviews |
+| 📦 **Supplier** | Parts sellers | Parts catalogue matched to vehicles, quotes, orders |
+| 🛡️ **Admin** | Operators | Users & roles, payments, SMS/maps/VIN integrations, audit log, one-click demo data |
+
+A public website with SEO-friendly pages (workshops, parts, services) sits in front of all four panels.
+
+## 🔁 How a service request flows
+
+```mermaid
+flowchart LR
+    A([🚗 Customer<br/>books a service]) --> B{🔧 Workshop<br/>accepts?}
+    B -- Yes --> C[🧾 Repair order<br/>opened]
+    B -- No --> A
+    C --> D{📦 Parts<br/>needed?}
+    D -- Yes --> E[📦 Supplier<br/>quotes & ships]
+    D -- No --> F
+    E --> F[💳 Repair done<br/>& payment]
+    F --> G[(📚 Service history<br/>& warranty saved)]
+    G -. reminders .-> A
+```
+
+## 🧱 Architecture at a glance
+
+```mermaid
+flowchart TB
+    subgraph Client
+      W[Browser / PWA<br/>Next.js 15 · React 19]
+    end
+    subgraph Edge
+      N[Nginx<br/>TLS · rate limits · static]
+    end
+    subgraph App
+      W2[Next.js server<br/>SSR · ISR · BFF]
+      API[Django · DRF<br/>REST + WebSocket]
+      Q[Celery<br/>workers & beat]
+    end
+    subgraph Data
+      PG[(PostgreSQL)]
+      R[(Redis<br/>cache · queues)]
+    end
+    W --> N --> W2
+    N --> API
+    W2 --> API
+    API --> PG
+    API --> R
+    Q --> R
+    Q --> PG
+```
+
+## 🚀 Quick start (local)
+
+Requirements: Python 3.12+, Node 22+, PostgreSQL and Redis (or use Docker).
 
 ```bash
-cp .env.example .env   # برای توسعه: APP_ENV=development، DJANGO_DEBUG=true، OTP_DEBUG_RETURN=true
+cp .env.example .env              # development: APP_ENV=development, DJANGO_DEBUG=true
 cd backend && python -m venv .venv && .venv/bin/pip install -r requirements/dev.txt
 .venv/bin/python manage.py migrate
-.venv/bin/python manage.py seed_demo          # داده و حساب‌های نمایشی (فقط توسعه)
+.venv/bin/python manage.py seed_demo      # demo data (development only)
 .venv/bin/python manage.py runserver
 ```
 
 ```bash
-cd frontend && npm install && npm run dev      # http://localhost:3000 — پروکسی /api به پورت ۸۰۰۰
+cd frontend && npm install && npm run dev   # http://localhost:3000
 ```
 
-حساب‌های نمایشی (رمز `Demo@12345`، فقط توسعه؛ مدیر در اولین ورود باید تأیید دومرحله‌ای را راه‌اندازی کند — برای دودِ سریع محلی `MFA_ENFORCED=false`): مدیر `09120000001`، مشتری `09121111111`، مکانیک `09122222221`، تأمین‌کننده `09123333331`.
+Demo accounts (development only, password `Demo@12345`): admin `09120000001`, customer `09121111111`, mechanic `09122222221`, supplier `09123333331`. Full setup notes are in [`docs/`](docs/).
 
-## تست و کیفیت
+## 🧪 Quality
 
-```bash
-cd backend && .venv/bin/python -m pytest && .venv/bin/ruff check .
-cd frontend && npm run typecheck && npm test && npm run build
+- **Backend:** `pytest` suite covering auth, MFA, security headers, integrations and demo-data idempotency.
+- **Frontend:** TypeScript strict mode, ESLint, Vitest.
+- **CI:** GitHub Pages workflow builds the overview site and checks that it loads after each change.
+
+## 📂 Repository layout
+
+```
+backend/    Django project: config, apps (domains), common (runtime config, providers)
+frontend/   Next.js app: app router pages, feature modules, design system
+deploy/     Nginx configs and server ops scripts (backup, deploy, smoke test)
+docs/       Architecture, API, panels and operations guides
+site/       Static overview published to GitHub Pages
+assets/     Logo and cover artwork
 ```
 
-## استقرار با Docker
+## 🔐 Security
 
-```bash
-cp .env.example .env     # DJANGO_SECRET_KEY و POSTGRES_PASSWORD را حتماً مقدار دهید
-docker compose up -d --build
-docker compose exec backend python manage.py create_initial_admin --help
-```
+Secrets live only in `.env` (git-ignored). Passwords and integration keys are encrypted at rest, OTP and MFA are enforced for staff, and every admin action is audit-logged. Report vulnerabilities as described in [SECURITY.md](SECURITY.md).
 
-سرویس‌ها: `db`، `redis`، `backend` (uvicorn، HTTP+WebSocket)، `worker` و `beat` (Celery)، `frontend`، `nginx` (پورت `HTTP_PORT`).
-برای HTTPS، TLS را در Nginx یا لایه‌ی جلوتر (load balancer) ختم کنید و `SECURE_COOKIES=true` را نگه دارید.
+## 🤝 Contributing
 
-## مستندات
-- [docs/architecture.md](docs/architecture.md) — معماری و ساختار کد
-- [docs/api.md](docs/api.md) — نقشه‌ی APIها (Swagger در `/api/docs/` (فقط در توسعه))
-- [docs/panels.md](docs/panels.md) — صفحات هر پنل و نحوه‌ی افزودن صفحه
-- [docs/operations.md](docs/operations.md) — پیکربندی، امنیت و عملیات
-- [SECURITY.md](SECURITY.md) — مدل امنیتی، کنترل‌های پیاده‌شده و چک‌لیست استقرار
+Issues and pull requests are welcome. Please run the test suites before opening a PR.
+
+<p align="center"><sub>Built with Django, Next.js and a lot of coffee ☕</sub></p>

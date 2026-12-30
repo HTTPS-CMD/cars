@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" role="img" aria-label="CARS — car service and parts marketplace">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#fb923c"/></linearGradient>
+  </defs>
+  <rect width="1280" height="420" fill="url(#bg)"/>
+  <g stroke="#ffffff" stroke-opacity=".06">
+    <path d="M0 60H1280M0 120H1280M0 180H1280M0 240H1280M0 300H1280M0 360H1280"/>
+    <path d="M160 0V420M320 0V420M480 0V420M640 0V420M800 0V420M960 0V420M1120 0V420"/>
+  </g>
+  <text x="90" y="170" font-family="Tahoma, Vazirmatn, sans-serif" font-size="96" font-weight="800" fill="#fff">CARS</text>
+  <rect x="94" y="196" width="260" height="8" rx="4" fill="url(#acc)"/>
+  <text x="90" y="250" font-family="Tahoma, sans-serif" font-size="34" fill="#cbd5e1">Car service, parts &amp; workshops — in one platform</text>
+  <g transform="translate(860,110)">
+    <rect x="0" y="80" width="300" height="120" rx="26" fill="#2563eb"/>
+    <path d="M40 80l34-70h152l34 70z" fill="#1d4ed8"/>
+    <rect x="58" y="34" width="70" height="46" rx="8" fill="#bfdbfe"/>
+    <rect x="152" y="34" width="70" height="46" rx="8" fill="#bfdbfe"/>
+    <circle cx="70" cy="200" r="34" fill="#0f172a"/><circle cx="70" cy="200" r="14" fill="#94a3b8"/>
+    <circle cx="230" cy="200" r="34" fill="#0f172a"/><circle cx="230" cy="200" r="14" fill="#94a3b8"/>
+    <rect x="252" y="110" width="30" height="16" rx="6" fill="#fde68a"/>
+  </g>
+</svg>
