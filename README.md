@@ -10,7 +10,7 @@
 
 <p align="center">
   <b>A bilingual car-care platform: workshops, spare parts, and service history in one place.</b><br>
-  <a href="https://HTTPS-CMD.github.io/cars/">🌐 Live overview</a> ·
+  <a href="https://https-cmd.github.io/cars/">🌐 Live overview</a> ·
   <a href="docs/architecture.md">Architecture</a> ·
   <a href="docs/api.md">API</a> ·
   <a href="docs/operations.md">Operations</a> ·
