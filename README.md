@@ -30,6 +30,7 @@
   <img alt="Tailwind" src="https://img.shields.io/badge/Tailwind-3-06B6D4?logo=tailwindcss&logoColor=white">
   <img alt="RTL" src="https://img.shields.io/badge/RTL-Persian%20%2F%20Farsi-orange">
   <img alt="Dark mode" src="https://img.shields.io/badge/theme-light%20%2F%20dark-111827">
+  <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-blue"></a>
 </p>
 
 ---
@@ -128,6 +129,10 @@ assets/     Logo and cover artwork
 ## 🔐 Security
 
 Secrets live only in `.env` (git-ignored). Passwords and integration keys are encrypted at rest, OTP and MFA are enforced for staff, and every admin action is audit-logged. Report vulnerabilities as described in [SECURITY.md](SECURITY.md).
+
+## 📄 License
+
+Licensed under the [GNU Affero General Public License v3.0](LICENSE). If you run a modified version of this software as a network service, you must make its source available to its users.
 
 ## 🤝 Contributing
 
