@@ -1,0 +1,59 @@
+name: Deploy & verify GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the site has its entry points
+        run: |
+          test -f site/index.html
+          test -f site/404.html
+          grep -q '<title>' site/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  verify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Load the published page (retries while Pages propagates)
+        env:
+          URL: ${{ needs.deploy.outputs.page_url || format('https://{0}.github.io/{1}/', github.repository_owner, github.event.repository.name) }}
+        run: |
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            code=$(curl -s -o /tmp/page.html -w "%{http_code}" "$URL" || true)
+            if [ "$code" = "200" ] && grep -q 'CARS' /tmp/page.html; then
+              echo "Loaded $URL (HTTP $code)"; exit 0
+            fi
+            echo "Attempt $i: HTTP $code, retrying..."; sleep 15
+          done
+          echo "Page did not load: $URL"; exit 1
